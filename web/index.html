@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TESJo · Recorrido 3D del campus</title>
+<style>
+  html,body{margin:0;height:100%;overflow:hidden;background:#111;font-family:system-ui,Segoe UI,sans-serif;color:#fff}
+  #hud{position:fixed;left:16px;top:12px;text-shadow:0 1px 3px #000;pointer-events:none}
+  #hud h1{margin:0;font-size:20px}
+  #hud p{margin:2px 0;font-size:12px;opacity:.9}
+  #ayuda{position:fixed;right:14px;top:12px;background:rgba(10,14,24,.72);padding:10px 14px;border-radius:8px;font-size:12px;line-height:1.6;max-width:260px}
+  #ayuda b{color:#9cc4ff}
+  #inicio{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(8,12,22,.82);cursor:pointer;z-index:5;text-align:center}
+  #inicio div{max-width:460px;padding:24px}
+  #inicio h2{margin:0 0 8px}
+  #cargando{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);font-size:13px;background:rgba(0,0,0,.6);padding:6px 14px;border-radius:20px}
+  #nombre{position:fixed;left:50%;bottom:56px;transform:translateX(-50%);font-size:16px;text-shadow:0 1px 4px #000;pointer-events:none}
+</style>
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
+</script>
+</head>
+<body>
+<div id="hud"><h1>TESJo · Jocotitlán, Edo. Méx.</h1><p id="modo">Modo día · caminando</p></div>
+<div id="ayuda">
+  <b>Controles</b><br>
+  <b>W A S D</b> caminar · <b>Shift</b> correr<br>
+  <b>Ratón</b> (clic para capturar) o <b>flechas</b> mirar<br>
+  <b>N</b> día / noche · <b>V</b> vista aérea<br>
+  <b>Q / E</b> subir / bajar (aérea)<br>
+  <b>B</b> letras de edificios · <b>H</b> ocultar ayuda<br>
+  <b>1–5</b> saltar a la entrada, F, G, biblioteca, CAI<br>
+  <i>No se puede entrar a los edificios.</i>
+</div>
+<div id="nombre"></div>
+<div id="inicio"><div><h2>Recorrido 3D del TESJo</h2><p>Haz clic para empezar. Con W A S D caminas y con el ratón miras. Presiona N para cambiar entre día y noche.</p></div></div>
+<div id="cargando">Cargando campus…</div>
+<script type="module" src="main.js"></script>
+</body>
+</html>
